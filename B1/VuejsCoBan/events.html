@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1>Gia tri dem: {{dem}}</h1>
+        <button v-on:click="tangDem">Tăng đếm</button>
+        <button v-on:click="giamDem">Giảm đếm</button>
+    </div>
+    <script>
+        const {createApp, ref} = Vue;
+        createApp ({
+            setup() {
+                const dem = ref(0);
+                function tangDem() {
+                    dem.value++;
+                }
+                function giamDem() {
+                    dem.value--;
+                }
+                return{dem, tangDem, giamDem};
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
