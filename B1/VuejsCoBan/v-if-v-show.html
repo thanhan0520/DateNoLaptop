@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <p v-if="true">v-if =true</p>
+        <p v-if="false">v-if =false</p>
+        <p v-show="true">v-show =true</p>
+        <p v-show="flase">v-show =flase</p>
+    </div>
+    <script>
+        const { createApp } = Vue;
+        createApp ({
+            setup(){
+                return {};
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

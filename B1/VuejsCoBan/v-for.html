@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <ul>
+            <li v-for="(car ,index) in cars" :key="car">{{index}}-{{ car}}</li>
+        </ul>
+        <p v-for="(value, key) in student" :key="key">{{key}}: {{value}}</p>
+    </div>
+    <script>
+        const {createApp, ref} = Vue;
+        createApp ({
+            setup(){
+                const cars = ref(['BMW','Audi','HONDA']);
+                const student = ref({
+                    name: 'An Duc',
+                    age: 20
+                })
+                return { cars, student };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
